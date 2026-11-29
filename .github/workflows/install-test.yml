@@ -3,7 +3,7 @@ name: Install test
 on:
   workflow_dispatch:
   push:
-    paths: ['bucket/**']
+    paths: ['bucket/**', '.github/workflows/install-test.yml']
 permissions:
   contents: read
 jobs:
@@ -21,7 +21,7 @@ jobs:
       - name: Install Portly from this bucket
         shell: pwsh
         run: |
-          scoop bucket add erdemsoftware "$env:GITHUB_WORKSPACE"
+          scoop bucket add erdemsoftware "https://github.com/$env:GITHUB_REPOSITORY"
           scoop install erdemsoftware/portly
           $app = Join-Path (scoop prefix portly) 'Portly.exe'
           if (-not (Test-Path $app)) { throw "Portly.exe missing: $app" }
