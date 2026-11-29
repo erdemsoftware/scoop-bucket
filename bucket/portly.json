@@ -1,0 +1,39 @@
+{
+    "version": "2.0.2",
+    "description": "Fast, portable local PHP development environment (Apache / Nginx, PHP, MySQL / MariaDB) for Windows 10 / 11",
+    "homepage": "https://github.com/erdemsoftware/portly",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/erdemsoftware/portly/releases/download/v2.0.2/Portly-2.0.2-windows-x64.zip",
+            "hash": "46f047f7eb9feb57f86ae107754be1bc747c241f95cb25805e8c939b6e13ea60"
+        }
+    },
+    "extract_dir": "Portly",
+    "shortcuts": [
+        [
+            "Portly.exe",
+            "Portly"
+        ]
+    ],
+    "persist": [
+        "bin",
+        "data",
+        "www",
+        "usr",
+        "backup"
+    ],
+    "checkver": {
+        "github": "https://github.com/erdemsoftware/portly"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/erdemsoftware/portly/releases/download/v$version/Portly-$version-windows-x64.zip"
+            }
+        },
+        "hash": {
+            "url": "$baseurl/SHA256SUMS"
+        }
+    }
+}
